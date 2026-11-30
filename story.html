@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Bible · Deep Salvage</title>
+<meta name="description" content="The story, world, characters and history of Deep Salvage, an underwater survival game set on the ocean world Thessaly.">
+<meta property="og:title" content="Deep Salvage: Story Bible">
+<meta property="og:description" content="The story, world, characters and history behind Deep Salvage.">
+<meta name="theme-color" content="#02101f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--abyss:#02101f;--panel:#0a2234;--line:#1f4a58;--ink:#d6f1f7;--body:#dcecf1;--muted:#9cc0cc;--teal:#4de1c1;--gold:#ffd166;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--abyss);color:var(--body);font:500 18px/1.6 Rajdhani,system-ui,sans-serif}
+a{color:var(--teal)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(2,16,31,.92);backdrop-filter:blur(6px);border-bottom:1px solid #0e2a3b}
+.bar .in{width:min(1120px,100% - 32px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.brand{font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;font-size:16px}
+.bar nav{display:flex;gap:20px}
+.bar nav a{color:var(--ink);text-decoration:none;font-weight:600}
+.bar nav a.play{color:#02101f;background:var(--gold);border-radius:8px;padding:4px 14px}
+header.hero{padding:64px 0 36px;background:radial-gradient(90% 120% at 20% 0%,#0f3556 0%,transparent 60%),linear-gradient(180deg,#061a2c,var(--abyss))}
+.layout{width:min(1120px,100% - 32px);margin:0 auto;display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px}
+h1{margin:0;font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:.04em;color:#fff}
+.sub{margin:12px 0 0;font-size:21px;color:#cfe9f0;max-width:46ch}
+.warn{margin:20px 0 0;display:inline-block;padding:8px 14px;border:1px solid #7a6420;background:rgba(255,209,102,.08);border-radius:8px;color:#f3e7c4;font-size:16px}
+aside.toc{position:sticky;top:72px;align-self:start;padding-top:8px}
+aside.toc b{display:block;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+aside.toc ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+aside.toc li a{display:block;padding:3px 0 3px 14px;color:var(--muted);text-decoration:none;font-size:16px}
+aside.toc li a:hover{color:#fff}
+main{padding:12px 0 72px;min-width:0}
+section{padding:28px 0;border-bottom:1px solid #0e2a3b}
+h2{margin:0 0 14px;font-size:32px;line-height:1.15;color:#fff;letter-spacing:.02em}
+h3{margin:22px 0 8px;font-size:22px;color:#fff}
+p{margin:0 0 14px;max-width:72ch}
+.lead{font-size:20px;color:#eaf6f9}
+ol.beats,ul.dots{margin:0 0 14px;padding-left:24px;max-width:72ch}
+ol.beats li,ul.dots li{margin:4px 0}
+b,strong{color:#fff}
+.tw{overflow-x:auto;margin:6px 0 16px;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:16.5px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #12324a}
+th{background:#0b2639;color:var(--ink);font-weight:700;letter-spacing:.03em;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td:first-child{color:#fff;font-weight:600}
+tr.deep td{background:rgba(77,225,193,.04)}
+.act{white-space:nowrap;color:var(--teal);font-weight:600}
+details{margin:12px 0;border:1px solid #7a6420;border-radius:10px;background:rgba(255,209,102,.05)}
+details>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:700;color:#f3e7c4;font-size:18px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"\25B8  ";color:var(--gold)}
+details[open]>summary::before{content:"\25BE  "}
+details>summary small{font-weight:500;color:#cdbd8e;margin-left:6px}
+details .body{padding:0 16px 8px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:linear-gradient(180deg,var(--panel),#071a29);margin:0 0 12px}
+.card b{font-size:20px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ending{border-left:3px solid var(--gold);padding:2px 0 2px 16px;margin:0 0 16px}
+.ending b{display:block;font-size:20px}
+footer{border-top:1px solid #0e2a3b;padding:32px 0 48px;color:var(--muted);font-size:16px}
+footer .in{width:min(1120px,100% - 32px);margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+@media (max-width:900px){.layout{grid-template-columns:1fr;gap:0}aside.toc{position:static;padding:0 0 8px}aside.toc ol{display:flex;flex-wrap:wrap;gap:4px 14px;border:none}aside.toc li a{padding:2px 0}.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in"><a class="brand" href="./">Deep Salvage</a><nav aria-label="Site"><a href="./">Home</a><a class="play" href="play.html">Play</a></nav></div></div>
+
+<header class="hero"><div class="layout"><div></div><div>
+ <h1>Story Bible</h1>
+ <p class="sub">The story, world, characters and history of Thessaly, the ocean world beneath the Halcyon.</p>
+ <p class="warn">Big reveals are hidden behind spoiler buttons. Open them when you are ready.</p>
+</div></div></header>
+
+<div class="layout">
+<aside class="toc" aria-label="Contents"><b>Contents</b><ol>
+ <li><a href="#premise">Premise and opening</a></li>
+ <li><a href="#world">The world of Thessaly</a></li>
+ <li><a href="#characters">Characters</a></li>
+ <li><a href="#kestrel">Kestrel Voss</a></li>
+ <li><a href="#factions">Factions</a></li>
+ <li><a href="#story">Main story</a></li>
+ <li><a href="#islands">Island stories</a></li>
+ <li><a href="#bosses">Leviathans and bosses</a></li>
+ <li><a href="#vehicles">Vehicles</a></li>
+ <li><a href="#calls">Distress calls</a></li>
+ <li><a href="#history">History of Thessaly</a></li>
+ <li><a href="#builders">The Builders</a></li>
+ <li><a href="#relics">Relics and glyphs</a></li>
+ <li><a href="#endings">The endings</a></li>
+ <li><a href="#erebus">Erebus</a></li>
+</ol></aside>
+
+<main>
+<section id="premise">
+ <h2>Premise and opening</h2>
+ <p class="lead">You are Kestrel Voss, hull engineer on the colony ship ISV Halcyon, stranded on the ocean world Thessaly after the sea itself knocks the ship out of orbit.</p>
+ <p>The Halcyon carries 3,000 sleepers in cryo toward a new colony. It drops out of warp above Thessaly, a world the charts list as an empty ocean, for a routine fuel stop. At 04:12 ship time a pulse rises from the water, later named the Chime, and every system dies at once.</p>
+ <h3>The opening, in six beats</h3>
+ <ol class="beats">
+  <li>The Halcyon glides over a blue planet; Kestrel is on night shift on deck C.</li>
+  <li>In cryo bay 2, Kestrel checks one pod twice: Wren, their little brother, asleep for the voyage.</li>
+  <li>At 04:12 ship time a ring of light rises from the ocean; consoles flash white and go dark. The crew will call it the Chime.</li>
+  <li>Alarms sound, and Kestrel runs down a red corridor to Lifepod 5.</li>
+  <li>The pod tears free and falls through fire toward the sea.</li>
+  <li>Splashdown: the radio lies in four pieces that sink into the deep, while the Halcyon drifts dark overhead with Wren still asleep inside.</li>
+ </ol>
+ <p>You wake inside Lifepod 5. The emergency locker holds a starter kit (two water bottles, two rations, two flares and a medkit), the fabricator still works, and a sparking power panel must be patched before the water still and medkit dispenser come back. The goal is simple: rebuild the radio and call for help.</p>
+</section>
+
+<section id="world">
+ <h2>The world of Thessaly</h2>
+ <p>Thessaly is a living ocean world with no continents, only floating islands carried on the backs of giant blobbers. Beneath it all sits the Wellspring, an ancient structure at the hadal floor that emits the hum the crew calls the choir.</p>
+ <div class="tw"><table>
+  <thead><tr><th>Biome</th><th>Depth</th><th>Mood and story role</th></tr></thead>
+  <tbody>
+   <tr><td>Safe Shallows</td><td>0–40 m</td><td>Home waters around Lifepod 5; calm and bright</td></tr>
+   <tr><td>Kelp Forest</td><td>30–120 m</td><td>Towering kelp, lead and lantern bulbs; first stalkers</td></tr>
+   <tr><td>Mushroom Forest</td><td>40–160 m</td><td>Glowing fungus, cave spores; where the hum is first heard</td></tr>
+   <tr><td>Coral Reef</td><td>10–200 m</td><td>Bright and rich; Dr. Bram’s research reefs</td></tr>
+   <tr><td>Blood Kelp Zone</td><td>110–260 m</td><td>Dark red kelp, nickel and magnetite; Tidewarden outposts</td></tr>
+   <tr><td>Lava Zone</td><td>170–340 m</td><td>Vents and rubies; the last zone before the deep trenches</td></tr>
+   <tr class="deep"><td>Abyssal plains</td><td>300–520 m</td><td>Far waters beyond 1.2 km slope deeper; first cobalt and the deep creatures</td></tr>
+   <tr class="deep"><td>The Rift</td><td>270–480 m</td><td>A cobalt-walled trench 2.2 km east; the Tidewarden deep station sits on its floor</td></tr>
+   <tr class="deep"><td>Drowned Spires</td><td>to 1,100 m</td><td>Builder spires 4.2 km west, banded with glowing glyphs; the glyph wall waits at 950 m</td></tr>
+   <tr class="deep"><td>Hadal Gardens</td><td>to 1,600 m</td><td>Abyss lanterns and hadal kelp 2.6 km west; Lifepod 12 rests here</td></tr>
+   <tr class="deep"><td>Wellspring Basin</td><td>to 2,560 m</td><td>The deepest place on Thessaly, 5.4 km east; the Wellspring door and its Warden</td></tr>
+   <tr class="deep"><td>Abyssal trenches</td><td>1,000–2,900 m</td><td>Random trenches beyond 3 km; cobalt, echo crystal and iridium</td></tr>
+  </tbody>
+ </table></div>
+ <p>The hum follows a rule you can learn: it is quiet in the shallows, audible below 150 m, and loud near the Wellspring. The islands drift on the same rhythm, which is why they move and why each one hums a different note.</p>
+</section>
+
+<section id="characters">
+ <h2>Characters</h2>
+ <p>Seven named crew members carry the story. You meet them only through logs, island stones and transmissions.</p>
+ <div class="tw"><table>
+  <thead><tr><th>Character</th><th>Role</th><th>Arc</th></tr></thead>
+  <tbody>
+   <tr><td>Kestrel Voss</td><td>Hull engineer, the player</td><td>Survivor who slowly learns the Chime was not an accident</td></tr>
+   <tr><td>Captain Imara Quill</td><td>Halcyon captain, Pod 12</td><td>Lands on an island, hears the choir, walks into the sea; her logs guide the endgame</td></tr>
+   <tr><td>Dr. Teodor Bram</td><td>Chief biologist</td><td>Tags the hum at 41 hertz; proves the reefs act as speakers</td></tr>
+   <tr><td>Engineer Mara Okoro</td><td>Systems engineer</td><td>Finds the ancient ruin beneath the island chain and marks its door</td></tr>
+   <tr><td>Medic Lin Soto</td><td>Ship medic</td><td>Cares for sleepers who wake early and whisper the word Ereb</td></tr>
+   <tr><td>Jun Haru</td><td>Cartographer</td><td>Maps the islands, names them the Scale, then vanishes mid-chart</td></tr>
+   <tr><td>Commander Sef Aldan</td><td>Captain of the rescue ship Wayfinder</td><td>Answers the relay; reveals the sister world Erebus</td></tr>
+  </tbody>
+ </table></div>
+ <h3>Also in the story</h3>
+ <div class="card"><b>Dara Venn.</b> Halcyon security chief and Tidewarden founder. Calm, practical and frightened of what the hum is doing to the sleepers; she orders her people to watch Kestrel, not stop them, yet.</div>
+ <div class="card"><b>The Voice of the Choir.</b> The Hollow Choir’s unnamed leader, once a Halcyon cryo technician. Speaks only through beacons and seems to know Wren by name.</div>
+ <div class="card"><b>Wren Voss.</b> Kestrel’s brother, still in cryo on deck C. His dream activity matches the hum exactly, making him the bridge between the sleepers and the Wellspring.</div>
+</section>
+
+<section id="kestrel">
+ <h2>Kestrel Voss</h2>
+ <p>Kestrel boarded the Halcyon to stay close to their younger brother Wren, one of the 3,000 sleepers in cryo.</p>
+ <p>Kestrel grew up on Port Halden, an orbital shipyard where their mother worked as a hull welder. She died in a pressure breach when Kestrel was fifteen. Since then Kestrel has checked every seal twice, which is why the Halcyon hired them as a hull engineer at 34.</p>
+ <ul class="dots">
+  <li><b>What they lost:</b> their mother to a breach, and now the ship that held their brother.</li>
+  <li><b>What drives them:</b> getting back to Wren’s pod, which sits on deck C with the sleepers who whisper “Ereb.”</li>
+  <li><b>Small details:</b> keeps their mother’s welding tag on a cord; plays an old shift playlist to drown out the hum.</li>
+ </ul>
+</section>
+
+<section id="factions">
+ <h2>Factions</h2>
+ <p>Two survivor factions formed before Kestrel woke, and both want something different from the Wellspring.</p>
+ <div class="pair">
+  <div class="card"><b>The Tidewardens.</b> Halcyon security crew who hold the shipping lanes and guard the sleeper pods. Their oath ends with “we sink what climbs from the Wellspring.” They want it silenced, even if that means destroying the sleepers’ strange new link to it.</div>
+  <div class="card"><b>The Hollow Choir.</b> Survivors who stopped fearing the hum and began answering it. They call the Wellspring a mother and built their first temple on Hollow Crown island. They want it opened.</div>
+ </div>
+ <p>Neither faction is evil. The Tidewardens are scared and practical; the Choir is hopeful and reckless. Captain Quill sits between them and only wants her crew back. Your ending choice decides which side Thessaly follows.</p>
+</section>
+
+<section id="story">
+ <h2>Main story</h2>
+ <p>The story runs in 16 chapters across four acts. Each chapter unlocks from things you do in play, a story card closes it, and the HUD always shows your current goal.</p>
+ <div class="tw"><table>
+  <thead><tr><th>#</th><th>Act</th><th>Chapter</th><th>Goal in game</th></tr></thead>
+  <tbody>
+   <tr><td>1</td><td class="act">I · Adrift</td><td>Splashdown</td><td>Open the emergency locker in Lifepod 5</td></tr>
+   <tr><td>2</td><td class="act">I · Adrift</td><td>Wreckage</td><td>Recover the first radio part</td></tr>
+   <tr><td>3</td><td class="act">I · Adrift</td><td>Pod Systems</td><td>Patch the pod’s power panel (2 scrap, 1 copper ore)</td></tr>
+   <tr><td>4</td><td class="act">I · Adrift</td><td>The Four Pieces</td><td>Recover all four radio parts</td></tr>
+   <tr><td>5</td><td class="act">I · Adrift</td><td>Calling Out</td><td>Build the comms relay</td></tr>
+   <tr><td>6</td><td class="act">II · The Hum</td><td>Survivors</td><td>Search 3 distress call sites</td></tr>
+   <tr><td>7</td><td class="act">II · The Hum</td><td>The Choir</td><td>Reach 150 m and scan 5 wrecks</td></tr>
+   <tr><td>8</td><td class="act">II · The Hum</td><td>The Scale</td><td>Read the stones on 3 islands</td></tr>
+   <tr><td>9</td><td class="act">II · The Hum</td><td>Guardians</td><td>Defeat a leviathan boss</td></tr>
+   <tr><td>10</td><td class="act">II · The Hum</td><td>The Wellspring</td><td>Reach 300 m with 8 archive entries</td></tr>
+   <tr><td>11</td><td class="act">III · Into the Dark</td><td>The Rift</td><td>Find the Tidewarden deep station, about 480 m down</td></tr>
+   <tr><td>12</td><td class="act">III · Into the Dark</td><td>Pressure Point</td><td>Reach 800 m</td></tr>
+   <tr><td>13</td><td class="act">III · Into the Dark</td><td>Drowned Spires</td><td>Read the glyph wall, about 950 m down</td></tr>
+   <tr><td>14</td><td class="act">IV · The Wellspring</td><td>The Resonance Key</td><td>Craft the key: 3 leviathan cores, 6 echo crystals, 2 iridium</td></tr>
+   <tr><td>15</td><td class="act">IV · The Wellspring</td><td>Quill’s Trail</td><td>Find Lifepod 12 in the Hadal Gardens, about 1,600 m down</td></tr>
+   <tr><td>16</td><td class="act">IV · The Wellspring</td><td>The Wellspring Door</td><td>Defeat the Wellspring Warden and open the door, about 2,550 m down</td></tr>
+  </tbody>
+ </table></div>
+ <details><summary>Story beats for every chapter <small>spoilers</small></summary><div class="body">
+  <ol class="beats">
+   <li><b>Splashdown.</b> Kestrel wakes in the pod; the Halcyon is a dark speck in orbit with Wren aboard.</li>
+   <li><b>Wreckage.</b> Kestrel learns other pods landed; the Pod 12 beacon is silent.</li>
+   <li><b>Pod Systems.</b> The Halcyon beacon reports a decaying orbit; 2,912 sleepers stable, Wren among them.</li>
+   <li><b>The Four Pieces.</b> Logs reveal the Chime came from below, not from a storm.</li>
+   <li><b>Calling Out.</b> The Wayfinder answers but is weeks away; something else heard the call too.</li>
+   <li><b>Survivors.</b> Every survivor went somewhere on purpose, following the hum down.</li>
+   <li><b>The Choir.</b> Bram’s research shows the reefs are speakers; Tidewarden and Choir messages begin.</li>
+   <li><b>The Scale.</b> Eight islands, eight notes: the islands are a lock.</li>
+   <li><b>Guardians.</b> Bosses are guards, not hunters; their cores resonate with the hum.</li>
+   <li><b>The Wellspring.</b> Every archive points down; the Tidewardens watch the Wellspring from the Rift.</li>
+   <li><b>The Rift.</b> Dara Venn’s last order: let the engineer from Pod 5 pass.</li>
+   <li><b>Pressure Point.</b> The hum becomes a chord; the Builders left something taller than any ship.</li>
+   <li><b>Drowned Spires.</b> The Wellspring was built to sing the deep to sleep, and the Chime was that song failing.</li>
+   <li><b>The Resonance Key.</b> The key hums all eight notes; Quill’s beacon still calls.</li>
+   <li><b>Quill’s Trail.</b> Quill sank her pod to follow the song; her last log says to decide before the door.</li>
+   <li><b>The Wellspring Door.</b> The three endings.</li>
+  </ol>
+ </div></details>
+ <details><summary>The twist <small>major spoiler</small></summary><div class="body">
+  <p>The twist builds through Act III: the glyph wall shows the Wellspring was built to keep the deep asleep, and the sleepers aboard the Halcyon have been dreaming in time with the hum since the Chime. The Wellspring is not attacking the colony. It is trying to wake it.</p>
+ </div></details>
+</section>
+
+<section id="islands">
+ <h2>Island stories</h2>
+ <p>Eight named islands ride on blobbers. Each has a story stone and three hidden relics.</p>
+ <div class="tw"><table>
+  <thead><tr><th>Island</th><th>Story stone</th><th>Relics hint at</th></tr></thead>
+  <tbody>
+   <tr><td>Quill Rest</td><td>Captain Quill carved her crew’s names here, then walked into the sea singing</td><td>Quill’s fate and the Pod 12 crew</td></tr>
+   <tr><td>The Scale Ring</td><td>Each stone hums one note; played in order they open a door on no map</td><td>A hidden vault puzzle</td></tr>
+   <tr><td>Haru Isle</td><td>Jun Haru’s charts end mid-line, as if someone took the pen</td><td>Where Haru went</td></tr>
+   <tr><td>Soto Bluff</td><td>Lin Soto’s ward for early-waking sleepers; every bed faces the sea</td><td>The Ereb dreams</td></tr>
+   <tr><td>Bram Holm</td><td>Dr. Bram caged spitfish, hoping sulfur would mask the choir</td><td>Why the hum cannot be blocked</td></tr>
+   <tr><td>Okoro Shelf</td><td>A ruin older than the ship’s makers lies beneath; Okoro marked its door</td><td>Who built the Wellspring</td></tr>
+   <tr><td>Aldan Spit</td><td>A Wayfinder scout landed early and still transmits one word: Erebus</td><td>The sister world</td></tr>
+   <tr><td>Hollow Crown</td><td>The Choir’s first temple; the altar faces the Wellspring</td><td>The Choir ending</td></tr>
+  </tbody>
+ </table></div>
+</section>
+
+<section id="bosses">
+ <h2>Leviathans and bosses</h2>
+ <p>Bosses are the Wellspring’s guardians: each one circles a territory far from the lifepod or waits at the end of a great cavern, and each core holds a fragment of the hum.</p>
+ <div class="tw"><table>
+  <thead><tr><th>Boss</th><th>Where</th><th>Lore</th></tr></thead>
+  <tbody>
+   <tr><td>Tide Reaver</td><td>Open sea, 700 m+ from the lifepod</td><td>Patrols a fixed ring; Bram found titanium fused into its bones</td></tr>
+   <tr><td>Pale Wraith</td><td>Open sea near the hadal floor</td><td>Said to sing back to the choir</td></tr>
+   <tr><td>Lantern Warden</td><td>Great caverns</td><td>An angler whose lure glows in the hum’s rhythm</td></tr>
+   <tr><td>Hollow Maw</td><td>Great caverns</td><td>All jaw; swallows wrecks whole and spits out their metal</td></tr>
+   <tr><td>Coil Serpent</td><td>Great caverns</td><td>Fastest guardian; its segments light up in sequence like a chord</td></tr>
+   <tr><td>Sunken Colossus</td><td>Great caverns</td><td>A crab-like giant that carries a ruin fragment on its back</td></tr>
+   <tr class="deep"><td>Wellspring Warden</td><td>Wellspring Basin, 2,550 m</td><td>A pale giant that uncoils from the basin floor when anyone nears the door; the key cannot be used while it lives</td></tr>
+  </tbody>
+ </table></div>
+</section>
+
+<section id="vehicles">
+ <h2>Vehicles</h2>
+ <p>All three vehicles are built at a Moonpool.</p>
+ <div class="tw"><table>
+  <thead><tr><th>Vehicle</th><th>What it does</th></tr></thead>
+  <tbody>
+   <tr><td>Seabird</td><td>Fast scout shaped like a diving bird; leaps out of the water and glides over the waves</td></tr>
+   <tr><td>Anchor exosuit</td><td>Heavy armored walker; strong claws, takes little damage, safe to 420 m</td></tr>
+   <tr><td>Tidebreaker</td><td>Large submarine and mobile base; crafting, extra storage and healing on board</td></tr>
+  </tbody>
+ </table></div>
+ <p>Depth modules Mk1 to Mk3, installed at a Moonpool, take the Seabird from 300 m to 1,300 m, the Anchor exosuit from 420 m to 2,600 m and the Tidebreaker from 500 m to 2,800 m. You can walk into a Moonpool, build vehicles there and board a docked vehicle straight from its pool.</p>
+</section>
+
+<section id="calls">
+ <h2>Distress calls</h2>
+ <p>Nine transmissions reach Kestrel, one every two and a half minutes of play. Each leads to a wreck site with a log and supplies.</p>
+ <div class="tw"><table>
+  <thead><tr><th>Caller</th><th>Message</th></tr></thead>
+  <tbody>
+   <tr><td>Lifepod 9</td><td>Two survivors, hull cracked, sinking slowly</td></tr>
+   <tr><td>Lifepod 7</td><td>Medic Lin Soto with three early-waking sleepers</td></tr>
+   <tr><td>Lifepod 12</td><td>Captain Quill: the stones are singing, do not follow</td></tr>
+   <tr><td>Tidewarden buoy</td><td>Lane closed, leviathan activity</td></tr>
+   <tr><td>Lifepod 14</td><td>Okoro found a door under the island chain</td></tr>
+   <tr><td>Hollow Choir beacon</td><td>“We hear your brother too”</td></tr>
+   <tr><td>Cartographer Jun Haru</td><td>The islands move in a ring; follow the ring down</td></tr>
+   <tr><td>Wayfinder relay drone</td><td>Automated beacon: any Halcyon survivor, respond</td></tr>
+   <tr><td>Hollow Choir camp</td><td>“Your brother dreams of us. Come and listen.”</td></tr>
+  </tbody>
+ </table></div>
+ <details><summary>What Kestrel finds at each site <small>spoilers</small></summary><div class="body">
+  <ul class="dots">
+   <li><b>Lifepod 9:</b> empty seats and a farewell note to Port Halden.</li>
+   <li><b>Lifepod 7:</b> her log says every woken sleeper drew the same spiral.</li>
+   <li><b>Lifepod 12:</b> her badge and a map with Quill Rest circled.</li>
+   <li><b>Tidewarden buoy:</b> a patrol order to protect deck C at all costs.</li>
+   <li><b>Lifepod 14:</b> a rubbing of the eight-mark glyph ring.</li>
+   <li><b>Hollow Choir beacon:</b> a shrine with WREN freshly carved into it.</li>
+   <li><b>Cartographer Jun Haru:</b> his charts, with the islands drawn around one empty point labelled “the throat.”</li>
+   <li><b>Wayfinder relay drone:</b> supplies, and Aldan’s note that the Halcyon slips lower every day.</li>
+   <li><b>Hollow Choir camp:</b> hull plates scratched with the eight marks and one name: WREN.</li>
+  </ul>
+ </div></details>
+</section>
+
+<section id="history">
+ <h2>History of Thessaly</h2>
+ <p>Thessaly’s history runs in five ages. Everything before the Halcyon is pieced together from glyphs, relics and faction legends, so treat it as rumour until the Wellspring confirms it.</p>
+ <ol class="beats">
+  <li><b>The First Silence (deep past).</b> Thessaly is dry stone. Someone carves the eight marks into the bedrock and builds the Wellspring’s first chamber.</li>
+  <li><b>The Drowning.</b> The oceans rise over a few centuries. The Wellspring is sealed beneath the hadal floor and the blobbers begin their slow rings around it, carrying the first islands.</li>
+  <li><b>The Long Hum (thousands of years).</b> The hum shapes life: reefs grow as speakers, leviathans grow as guardians, and the islands settle into the Scale, one note each.</li>
+  <li><b>The Chime (Year 0).</b> The Halcyon arrives, the Wellspring answers, and the ship goes dark. Lifepods scatter across a hundred kilometres of sea.</li>
+  <li><b>The First Month.</b> Security chief Dara Venn founds the Tidewardens in week two. The Hollow Choir forms in week three. Lifepod 5 drifts for 41 days with Kestrel held in the pod’s emergency stasis, which is why both factions already exist when the game begins.</li>
+ </ol>
+</section>
+
+<section id="builders">
+ <h2>The Builders</h2>
+ <p>Who built the Wellspring is a mystery. Each faction and scientist believes something different, and none can prove it.</p>
+ <ul class="dots">
+  <li><b>Tidewarden belief:</b> a weapon left by a dead empire, designed to silence any ship that comes too close.</li>
+  <li><b>Hollow Choir belief:</b> Thessaly itself is alive and grew the Wellspring as its mouth.</li>
+  <li><b>Okoro’s theory:</b> an earlier human colony ship arrived thousands of years ago; the eight glyphs match an old Earth musical scale.</li>
+  <li><b>Bram’s theory:</b> the leviathans built it before they evolved into guardians, and their cores are the last of that knowledge.</li>
+ </ul>
+ <p>The glyph wall in the Drowned Spires confirms the Wellspring was built to keep the deep asleep, but it never says by whom.</p>
+</section>
+
+<section id="relics">
+ <h2>Relics and glyphs</h2>
+ <p>The eight island marks form one ring, the same ring carved on the Wellspring door.</p>
+ <ul class="dots">
+  <li>Each island holds three relics: 24 in all, named for its people and history (Tide Idol, Choir Bell, Scale Stone, Wellspring Shard, Hollow Mask, Quill Locket, Haru Compass, Soto Ledger).</li>
+  <li>Island sea caves hold the oldest carvings, including the reef line “we were here before the water.”</li>
+ </ul>
+</section>
+
+<section id="endings">
+ <h2>The endings</h2>
+ <details><summary>How the story ends <small>major spoilers</small></summary><div class="body">
+  <p>At the Wellspring door, about 2,550 m down at the bottom of the Wellspring Basin, you must get past the Wellspring Warden and carry the Resonance key. The door then asks, and you pick one of three endings. All of them keep the world open afterward.</p>
+  <div class="ending"><b>Silence the Wellspring (Tidewarden ending)</b>Kestrel drives a key built from leviathan cores into the door. The hum stops, the sleepers dream normally again, and the leviathans drift away. Thessaly is safe and quiet, and Kestrel is alone with an ocean that no longer answers. Wren wakes normally.</div>
+  <div class="ending"><b>Join the Choir (Choir ending)</b>Kestrel answers the song. The sleepers wake together, linked to the ocean, and Kestrel surfaces with eyes the color of the deep. The colony becomes part of Thessaly instead of a visitor, and Wren wakes linked to the ocean.</div>
+  <div class="ending"><b>Leave Thessaly (Wayfinder ending)</b>Kestrel boards the Wayfinder with the sleepers and a log nobody will believe, carrying Wren’s pod aboard. On the way out, the ship’s scopes pick up the same hum from Erebus.</div>
+  <p>After any ending, play continues in an endless world.</p>
+ </div></details>
+</section>
+
+<section id="erebus">
+ <h2>Erebus</h2>
+ <details><summary>The sister world <small>spoilers</small></summary><div class="body">
+  <p>Erebus is Thessaly’s sister world, and the hum is a conversation between them.</p>
+  <p>Clues are spread through the game: sleepers whisper “Ereb,” the Aldan Spit scout repeats “Erebus,” and an unknown transmission speaks of “two mouths, two songs.” The Wayfinder ending confirms Erebus answers in the same tone.</p>
+ </div></details>
+</section>
+</main>
+</div>
+
+<footer><div class="in"><span>Deep Salvage &middot; Story Bible</span><span><a href="./">Home</a> &middot; <a href="play.html">Play the game</a></span></div></footer>
+</body>
+</html>
