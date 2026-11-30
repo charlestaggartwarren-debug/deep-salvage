@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Salvage</title>
+<meta name="description" content="Deep Salvage is a free underwater survival game you play in your browser. Crash on the ocean world Thessaly, build a base, and dive 2,600 m to the Wellspring.">
+<meta property="og:title" content="Deep Salvage">
+<meta property="og:description" content="A survival story from the ocean world Thessaly. Free to play in your browser.">
+<meta name="theme-color" content="#02101f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--abyss:#02101f;--deep:#06192a;--panel:#0a2234;--line:#1f4a58;--ink:#d6f1f7;--muted:#9cc0cc;--teal:#4de1c1;--gold:#ffd166;--coral:#ff8a5c;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--abyss);color:var(--ink);font:500 18px/1.55 Rajdhani,system-ui,sans-serif}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1080px,100% - 32px);margin:0 auto}
+header.top{position:absolute;inset:0 0 auto 0;z-index:3}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.brand{font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;font-size:16px}
+nav.links{display:flex;gap:22px}
+nav.links a{color:var(--ink);text-decoration:none;font-weight:600;letter-spacing:.04em}
+nav.links a:hover{color:var(--gold)}
+/* hero: sky, horizon and sea */
+.hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:center;overflow:hidden;
+ background:
+  radial-gradient(120% 40% at 50% 47%,rgba(255,179,107,.35),transparent 60%),
+  linear-gradient(180deg,#071630 0%,#0d2a4f 30%,#2a5f86 45%,#4b86a6 47.6%,#0f5677 48%,#0a3c5c 62%,#05223a 82%,var(--abyss) 100%)}
+.hero::after{content:"";position:absolute;inset:48% 0 0 0;background:repeating-linear-gradient(105deg,rgba(160,230,255,.06) 0 14px,transparent 14px 60px);mask:linear-gradient(180deg,#000,transparent 85%);-webkit-mask:linear-gradient(180deg,#000,transparent 85%)}
+.stars{position:absolute;inset:0 0 55% 0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 28% 9%,#fff9,transparent),radial-gradient(1.5px 1.5px at 44% 22%,#fff7,transparent),radial-gradient(1px 1px at 63% 12%,#fffa,transparent),radial-gradient(1.5px 1.5px at 79% 26%,#fff8,transparent),radial-gradient(1px 1px at 91% 8%,#fff9,transparent),radial-gradient(1px 1px at 6% 34%,#fff6,transparent),radial-gradient(1px 1px at 55% 33%,#fff6,transparent)}
+.ship{position:absolute;right:5%;top:15%;width:min(40vw,440px);height:auto;filter:drop-shadow(0 0 18px rgba(120,220,255,.25));animation:drift 18s ease-in-out infinite alternate}
+.pod{position:absolute;right:16%;top:calc(48% - 26px);width:64px;height:auto;animation:bob 4s ease-in-out infinite}
+.hero .wrap{position:relative;z-index:2;padding:140px 0 120px}
+.title{margin:0;font-weight:700;font-size:clamp(52px,10vw,112px);line-height:.92;letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(180deg,#ffffff 10%,#8ef3ff 55%,#4de1c1);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px rgba(77,225,193,.18)}
+.tag{margin:14px 0 0;font-size:clamp(20px,2.6vw,26px);color:#e6f7fb;max-width:34ch}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:10px;font:700 20px Rajdhani,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn.play{background:var(--gold);color:#02101f;box-shadow:0 8px 28px rgba(255,209,102,.28)}
+.btn.play:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(255,209,102,.4)}
+.btn.read{border:2px solid var(--teal);color:var(--ink);background:rgba(2,16,31,.35)}
+.btn.read:hover{background:rgba(77,225,193,.14)}
+.facts{margin:18px 0 0;color:#cfe9f0;font-size:17px;letter-spacing:.03em}
+.bubbles span{position:absolute;bottom:-20px;width:8px;height:8px;border:1.5px solid rgba(200,240,255,.5);border-radius:50%;animation:rise 9s linear infinite}
+.bubbles span:nth-child(1){left:12%;animation-delay:0s}.bubbles span:nth-child(2){left:30%;animation-delay:3s;width:5px;height:5px}.bubbles span:nth-child(3){left:58%;animation-delay:1.5s}.bubbles span:nth-child(4){left:74%;animation-delay:5s;width:11px;height:11px}.bubbles span:nth-child(5){left:88%;animation-delay:7s;width:6px;height:6px}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(24px,8px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(5px) rotate(3deg)}}
+@keyframes rise{from{transform:translateY(0);opacity:0}10%{opacity:1}to{transform:translateY(-46vh);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ship,.pod,.bubbles span{animation:none}.bubbles{display:none}}
+/* sections */
+section.band{padding:72px 0;border-top:1px solid #0e2a3b}
+section.band h2{margin:0 0 18px;font-size:clamp(30px,4vw,40px);letter-spacing:.04em;line-height:1.1}
+.kicker{display:block;font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.story{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:start}
+.story p{margin:0 0 14px;color:#dcecf1}
+.quote{border-left:3px solid var(--gold);padding:6px 0 6px 18px;color:#f3e7c4;font-size:21px;line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,var(--panel),#071a29);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{margin:0 0 6px;font-size:22px;color:#fff}
+.card p{margin:0;color:var(--muted);font-size:17px;line-height:1.45}
+.card .num{display:block;font-size:30px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:6px}
+.controls{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 24px;margin:0;padding:0;list-style:none}
+.controls li{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid #0e2a3b;padding:8px 0}
+kbd{min-width:76px;display:inline-block;text-align:center;font:700 15px Rajdhani,system-ui,sans-serif;color:#02101f;background:#cfe9f0;border-radius:6px;padding:2px 8px;box-shadow:0 2px 0 #7fa9b6}
+.note{color:var(--muted);margin:18px 0 0}
+.good{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.good li{padding:14px 16px;border:1px dashed var(--line);border-radius:10px;color:#dcecf1}
+.good b{display:block;color:#fff;font-size:19px}
+footer{padding:40px 0 56px;border-top:1px solid #0e2a3b;color:var(--muted);font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+@media (max-width:760px){.story{grid-template-columns:1fr}.ship{left:4%;right:auto;top:12%;width:70vw}.pod{right:8%}.hero .wrap{padding:120px 0 96px}nav.links{gap:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="./">Deep Salvage</a><nav class="links" aria-label="Site"><a href="play.html">Play</a><a href="story.html">Story Bible</a></nav></div></header>
+
+<main>
+<section class="hero" aria-labelledby="game-title">
+ <div class="stars" aria-hidden="true"></div>
+ <svg class="ship" viewBox="0 0 460 120" aria-hidden="true">
+  <defs><linearGradient id="hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9d6e2"/><stop offset="1" stop-color="#5d7487"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#bff6ff"/><stop offset="1" stop-color="#4de1c1" stop-opacity="0"/></radialGradient></defs>
+  <circle cx="24" cy="62" r="30" fill="url(#glow)" opacity=".8"/>
+  <rect x="34" y="52" width="320" height="18" rx="6" fill="url(#hull)"/>
+  <rect x="40" y="70" width="300" height="4" fill="#3b5163"/>
+  <ellipse cx="190" cy="61" rx="30" ry="46" fill="none" stroke="#a9bccb" stroke-width="9"/>
+  <ellipse cx="190" cy="61" rx="30" ry="46" fill="none" stroke="#e8f3fa" stroke-width="2" opacity=".6"/>
+  <rect x="160" y="40" width="60" height="42" rx="8" fill="url(#hull)"/>
+  <path d="M352 50 L420 56 L446 61 L420 66 L352 72 Z" fill="url(#hull)"/>
+  <rect x="380" y="57" width="34" height="5" rx="2" fill="#8ef3ff" opacity=".85"/>
+  <g fill="#ffd166"><rect x="70" y="58" width="6" height="4"/><rect x="96" y="58" width="6" height="4"/><rect x="122" y="58" width="6" height="4"/><rect x="250" y="58" width="6" height="4"/><rect x="276" y="58" width="6" height="4"/><rect x="302" y="58" width="6" height="4"/></g>
+  <rect x="44" y="40" width="40" height="12" rx="3" fill="#7d93a6"/><rect x="296" y="40" width="40" height="12" rx="3" fill="#7d93a6"/>
+  <circle cx="190" cy="61" r="4" fill="#ff5a6a"/>
+ </svg>
+ <svg class="pod" viewBox="0 0 64 48" aria-hidden="true"><ellipse cx="32" cy="30" rx="27" ry="15" fill="#c8642e"/><rect x="8" y="26" width="48" height="4" fill="#f4f1e8"/><rect x="24" y="8" width="16" height="10" rx="3" fill="#5f6b74"/><circle cx="32" cy="6" r="3" fill="#ffd166"/><path d="M0 36 Q16 32 32 36 T64 36 V48 H0 Z" fill="#0f5677" opacity=".85"/></svg>
+ <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+ <div class="wrap">
+  <h1 class="title" id="game-title">Deep<br>Salvage</h1>
+  <p class="tag">A survival story from the ocean world Thessaly.</p>
+  <div class="cta"><a class="btn play" href="play.html">&#9654; Play now</a><a class="btn read" href="story.html">Read the Story Bible</a></div>
+  <p class="facts">Free &middot; Runs in your browser &middot; No download or account</p>
+ </div>
+</section>
+
+<section class="band" id="story" aria-labelledby="h-story">
+ <div class="wrap story">
+  <div>
+   <span class="kicker">The story</span>
+   <h2 id="h-story">The sea knocked your ship out of orbit</h2>
+   <p>You are Kestrel Voss, hull engineer on the colony ship ISV Halcyon. At 04:12 ship time, the empty ocean world below answered with a pulse the crew now calls the Chime, and every system died at once.</p>
+   <p>Your lifepod splashed down alone. Your brother Wren is still asleep in cryo aboard the drifting ship. Rebuild the radio, survive the deep, and find out what is singing at the bottom of the world.</p>
+   <p><a href="story.html">Read the full Story Bible &rarr;</a></p>
+  </div>
+  <p class="quote">&ldquo;The Wellspring is a door, and doors open both ways.&rdquo;<br><small style="color:#9cc0cc;font-size:16px">Dara Venn, founder of the Tidewardens</small></p>
+ </div>
+</section>
+
+<section class="band" id="features" aria-labelledby="h-features">
+ <div class="wrap">
+  <span class="kicker">What waits below</span>
+  <h2 id="h-features">An ocean that gets stranger the deeper you go</h2>
+  <div class="grid">
+   <div class="card"><span class="num">16</span><h3>Chapters in four acts</h3><p>From your crashed lifepod to the Wellspring door, with three endings to choose from.</p></div>
+   <div class="card"><span class="num">2,600 m</span><h3>Down to the hadal floor</h3><p>Reefs and kelp forests give way to trenches, drowned spires and glowing hadal gardens.</p></div>
+   <div class="card"><span class="num">100+</span><h3>Creatures and 7 guardians</h3><p>Fish, jellies, crabs and eels, plus leviathan bosses that guard the deep.</p></div>
+   <div class="card"><span class="num">3</span><h3>Vehicles</h3><p>The Seabird scout, the Anchor exosuit and the Tidebreaker submarine, each upgradable for deeper dives.</p></div>
+   <div class="card"><span class="num">30+</span><h3>Base modules</h3><p>Build rooms you can walk into and furnish, power plants, farms, an observatory and a Moonpool.</p></div>
+   <div class="card"><span class="num">4</span><h3>Difficulty levels</h3><p>Calm, Normal, Hard or Brutal, across five game modes from Survival to Creative.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="controls" aria-labelledby="h-controls">
+ <div class="wrap">
+  <span class="kicker">How to play</span>
+  <h2 id="h-controls">Controls</h2>
+  <ul class="controls">
+   <li><kbd>WASD</kbd>Swim (arrow keys work too)</li>
+   <li><kbd>E</kbd>Interact: scan, harvest, enter, use</li>
+   <li><kbd>Space / F</kbd>Attack</li>
+   <li><kbd>Tab</kbd>Menu: craft, build, research, story</li>
+   <li><kbd>V</kbd>Board or park a vehicle</li>
+   <li><kbd>X</kbd>Leave an island, cave or room</li>
+   <li><kbd>Z</kbd>Sonar ping</li>
+   <li><kbd>N</kbd>Map</li>
+   <li><kbd>M</kbd>Mute music</li>
+  </ul>
+  <p class="note">On a phone or tablet, touch buttons appear under the game. The full control list is in the game&rsquo;s Help tab.</p>
+ </div>
+</section>
+
+<section class="band" id="good" aria-labelledby="h-good">
+ <div class="wrap">
+  <span class="kicker">Before you dive</span>
+  <h2 id="h-good">Good to know</h2>
+  <ul class="good">
+   <li><b>Your progress saves here</b>Three save slots, stored in this browser on this device.</li>
+   <li><b>Sound on</b>The soundtrack is generated live and shifts with each biome and depth.</li>
+   <li><b>Best on a computer</b>A keyboard is easiest, but phones and tablets work too.</li>
+   <li><b>Spoiler-free start</b>The Story Bible hides the big reveals behind spoiler buttons.</li>
+  </ul>
+  <div class="cta"><a class="btn play" href="play.html">&#9654; Play now</a></div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Deep Salvage &middot; an original underwater survival game</span><span><a href="play.html">Play</a> &middot; <a href="story.html">Story Bible</a></span></div></footer>
+</body>
+</html>
